@@ -22,4 +22,14 @@ jobs:
           ls ${{ github.workspace }}
           ls -lart ${{ github.workspace }}
           printenv
+      - name: Display CPU and RAM information
+        run: |
+          echo "💻 CPU Information:"
+          echo "CPU Model: $(lscpu | grep 'Model name' | awk -F ':' '{print $2}' | xargs)"
+          echo "CPU Cores: $(nproc)"
+          echo "CPU Counts: $(lscpu | grep 'CPU(s)' | awk -F ':' '{print $2}' | xargs)"
+          echo "🧠 RAM Information:"
+          echo "Total RAM: $(free -h | grep 'Mem:' | awk '{print $2}')"
+          echo "Available RAM: $(free -h | grep 'Mem:' | awk '{print $7}')"
+          echo "Used RAM: $(free -h | grep 'Mem:' | awk '{print $3}')"
       - run: echo "🍏 This job's status is ${{ job.status }}."
