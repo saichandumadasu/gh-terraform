@@ -37,3 +37,9 @@ jobs:
           echo "Available Storage: $(df -h / | awk 'NR==2 {print $4}')"
           echo "Used Storage: $(df -h / | awk 'NR==2 {print $3}')"
       - run: echo "🍏 This job's status is ${{ job.status }}."
+  Run-python-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: run python hello world
+        run: print("Hello World")
+        shell: python
