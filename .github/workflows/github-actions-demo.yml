@@ -21,4 +21,5 @@ jobs:
         run: |
           ls ${{ github.workspace }}
           ls -lart ${{ github.workspace }}
+          printenv
       - run: echo "🍏 This job's status is ${{ job.status }}."
