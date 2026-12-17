@@ -72,8 +72,8 @@ jobs:
         id: check-env
         run: |
           foo=bar
-          echo "foo={foo}" >> $GITHUB_ENV
-          echo "FOO={foo}" >> $GITHUB_OUTPUT
+          echo "foo=$foo" >> $GITHUB_ENV
+          echo "FOO=$foo" >> $GITHUB_OUTPUT
       - name: display env for producer
         run: |
           echo "FOO=${{ steps.check-env.outputs.FOO }}"
