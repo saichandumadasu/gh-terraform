@@ -16,11 +16,11 @@ on:
       environment:
         description: 'Select the environment to deploy to'
         required: true
-        default: 'staging'
+        default: 'stage'
         type: choice
         options:
-          - staging
-          - production
+          - stage
+          - prod
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
@@ -88,3 +88,15 @@ jobs:
           echo "FOO=${{ needs.producer.outputs.FOO }}"
           echo "${{ needs }}"
           echo "foo=$foo"
+  #new job to check secrets and variables of environment
+  check-secrets-and-variables:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+    steps:
+      - name: Check secrets and variables
+        run: |
+          echo "Checking secrets and variables..."
+          echo "Secrets:"
+          echo "DB_MAIN_SECRET: ${{ secrets.DB_MAIN_SECRET }}"
+          echo "Variables:"
+          echo "DB_HOST_VAR: ${{ vars.DB_HOST_VAR }}"
