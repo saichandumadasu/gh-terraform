@@ -63,3 +63,28 @@ jobs:
       - name: run python hello world
         run: print("Hello World") 
         shell: python
+  producer: 
+    runs-on: ubuntu-latest
+    outputs:
+      FOO: ${{ steps.check-env.outputs.FOO }}
+    steps:
+      - name: check env for producer
+        id: check-env
+        run: |
+          foo=bar
+          echo "foo={foo}" >> $GITHUB_ENV
+          echo "FOO={foo}" >> $GITHUB_OUTPUT
+      - name: display env for producer
+        run: |
+          echo "FOO=${{ steps.check-env.outputs.FOO }}"
+          echo "foo=$foo"
+
+  consumer:
+    runs-on: ubuntu-latest
+    needs: producer
+    steps:
+      - name: display env for consumer
+        run: |
+          echo "FOO=${{ needs.producer.outputs.FOO }}"
+          echo "${{ needs }}"
+          echo "foo=$foo"
