@@ -91,7 +91,12 @@ jobs:
   #new job to check secrets and variables of environment
   check-secrets-and-variables:
     runs-on: ubuntu-latest
-    environment: ${{ github.event.inputs.environment }}
+    environment: |
+      if [ "${{ github.event.inputs.environment }}" == "prod" ]; then
+        echo "prod"
+      else
+        echo "stage"
+      fi 
     env:
       DB_HOST_VAR: ${{ vars.DB_HOST_VAR }}
       DB_MAIN_SECRET: ${{ secrets.DB_MAIN_SECRET }}
