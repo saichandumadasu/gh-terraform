@@ -92,6 +92,9 @@ jobs:
   check-secrets-and-variables:
     runs-on: ubuntu-latest
     environment: ${{ github.event.inputs.environment }}
+    env:
+      DB_HOST_VAR: ${{ vars.DB_HOST_VAR }}
+      DB_MAIN_SECRET: ${{ secrets.DB_MAIN_SECRET }}
     steps:
       - name: Check secrets and variables
         run: |
