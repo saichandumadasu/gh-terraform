@@ -103,3 +103,39 @@ jobs:
           echo "DB_MAIN_SECRET: ${{ secrets.DB_MAIN_SECRET }}"
           echo "Variables:"
           echo "DB_HOST_VAR: ${{ vars.DB_HOST_VAR }}"
+  # check permissions of the workflow , one where it works and one where it fails
+  check-permissions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - name: Check permissions
+        run: |
+          echo "list 2 open prs"
+          gh pr list --state open --json number,title,author
+      - name: edit a pr title
+        run: |
+          echo "edit a pr title"
+          gh pr edit 1 --title "Updated PR Title"
+          gh pr edit 1 --add-label "enhancement"
+  check-permissions-fail:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - name: Check permissions
+        run: |
+          echo "list 2 open prs"
+          gh pr list --state open --json number,title,author
+      - name: edit a pr title
+        run: |
+          echo "edit a pr title"
+          gh pr edit 1 --title "Updated PR Title"
+          gh pr edit 1 --add-label "enhancement"
+
+
+
