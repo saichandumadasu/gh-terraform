@@ -1,0 +1,35 @@
+# want a workflow that runs aws sts get-caller-identity and aws s3 ls commands to check if the github actions workflow has access to aws s3 bucket
+# connect to aws via odic with already create role arn : arn:aws:iam::663400901449:role/roleforgithubwiths3permission
+name: github-aws-s3-access
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to run the workflow'
+        required: true
+        default: 'stage'
+        type: choice
+        options:
+          - stage
+          - prod
+jobs:
+  aws-s3-access:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+    # assume role via OIDC and get temporary credentials
+      - name: Assume role via OIDC
+        id: assume-role
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::663400901449:role/roleforgithubwiths3permission
+          aws-region: us-east-1
+      - name: Check AWS Identity
+        run: |
+          echo "Checking AWS Identity..."
+          aws sts get-caller-identity
+      - name: List S3 Buckets
+        run: |
+          echo "Listing S3 Buckets..."
+          aws s3 ls
